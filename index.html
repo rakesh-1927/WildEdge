@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WildEdge OS</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font: 16px/1.5 system-ui, sans-serif; color: #20342b; }
+    header { background: #357447; color: white; padding: 16px 5%; font-size: 22px; }
+    main { width: min(90%, 1120px); margin: 38px auto; }
+    h1, h2 { margin: 0 0 10px; font-weight: 600; }
+    h1 { font-size: 30px; }
+    h2 { font-size: 21px; }
+    .tools { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); gap: 28px; }
+    section { border-top: 3px solid #6aa879; padding-top: 16px; margin-top: 15px; }
+    label { display: block; margin: 12px 0; }
+    input, textarea { display: block; width: 100%; margin-top: 5px; padding: 8px;
+      border: 1px solid #bbc9be; font-size: 15px; accent-color: #357447; }
+    output { display: block; padding: 12px; background: #edf6ee; color: #205431; font-weight: 600; }
+    small { display: block; margin-top: 12px; color: #52645a; }
+  </style>
+</head>
+<body>
+  <header>WildEdge OS</header>
+  <main>
+    <h1>Conservation lab</h1>
+    <p>Change any input to explore DNA, genetic diversity and habitat temperature.</p>
+    <div class="tools">
+      <section id="dna"></section>
+      <section id="rescue"></section>
+      <section id="habitat"></section>
+    </div>
+  </main>
+  <script src="dna.js"></script>
+  <script src="rescue.js"></script>
+  <script src="habitat.js"></script>
+</body>
+</html>
