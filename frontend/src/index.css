@@ -1,0 +1,68 @@
+/* Base typography and tokens shared by the guide and the research workspace. */
+:root {
+  font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  color: #152d23;
+  background: #f6f7f1;
+  font-synthesis: none;
+  -webkit-font-smoothing: antialiased;
+  --ink:#122c20;
+  --forest:#0a2017;
+  --paper:#f6f7f1;
+  --muted:#53655a;
+  --line:#d5ddd1;
+  --lime:#ceef96;
+  --serif: "Times New Roman", Times, "Liberation Serif", serif;
+  --ease:cubic-bezier(.21,.76,.26,1);
+  --side:clamp(24px,5.65vw,112px);
+  --bar:88px;
+}
+* {box-sizing:border-box}
+body, h1, h2, h3, p, dl, dd, figure {margin:0}
+body {min-width:320px}
+button, input, textarea {color:inherit; font:inherit}
+button, a {touch-action:manipulation; -webkit-tap-highlight-color:transparent}
+button {background:none; padding:0; border:0; cursor:pointer}
+button:disabled {opacity:.6;cursor:default}
+a {text-decoration:none; color:inherit}
+svg {flex-shrink:0; vertical-align:middle}
+svg.lucide {stroke-width:1.75}
+img {display:block; width:100%}
+[hidden] {display:none!important}
+button:focus-visible, a:focus-visible, summary:focus-visible, input:focus-visible, textarea:focus-visible {outline:3px solid #7ba845; outline-offset:4px}
+main:focus {outline:none}
+::selection {background:#c2e994;color:#0d251a}
+p {color:var(--muted);line-height:1.6}
+small {font-size:.86rem}
+h1,h2,h3 {font-family:var(--serif);font-weight:400;letter-spacing:-.042em;line-height:1.05}
+h1 {font-size:clamp(3rem,5.5vw,6.1rem)}
+h2 {font-size:clamp(2.6rem,4.4vw,5rem)}
+h3 {font-size:clamp(1.6rem,2.1vw,2.2rem);letter-spacing:-.036em}
+em {font-family:var(--serif)}
+.wrap {width:min(calc(100% - var(--side)*2),1680px);margin-inline:auto}
+.skip {position:fixed;z-index:100;top:-100px;left:16px;padding:12px 20px;background:var(--lime);border-radius:10px}
+.skip:focus {top:15px}
+.push {margin-left:auto}
+main {min-height:calc(100svh - 115px)}
+.eyebrow {display:flex;align-items:center;gap:12px;font:600 .765rem/1.4 "Segoe UI",Arial,sans-serif;color:#416345;letter-spacing:.16em;text-transform:uppercase}
+.eyebrow+h1,.eyebrow+h2,.eyebrow+h3 {margin-top:14px}
+.actions {display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:30px}
+.btn,.round,.text-link,.connect,.report-link {display:inline-flex;align-items:center;justify-content:center;gap:10px}
+.btn,.round,.text-link {transition:background .28s,border-color .28s,color .28s,transform .4s var(--ease)}
+.btn {min-height:52px;padding:0 25px;border-radius:60px;font-weight:600;font-size:.97rem;letter-spacing:-.015em;line-height:1.18;text-align:center}
+.btn svg,.text-link svg,.connect svg,.report-link svg {width:20px;height:20px}
+.lime {background:var(--lime);color:var(--forest)}
+.dark {background:#163c2b;color:white}
+.border,.round {border:1px solid #b4c3b6}
+.glass {background:rgba(15,32,22,.28);backdrop-filter:blur(8px);border:1px solid #ffffff80;color:white}
+.round {flex-shrink:0;border-radius:50%;width:44px;height:44px}
+.round svg {width:21px;height:21px}
+.text-link {color:#2c5c40;font-weight:600;gap:8px;font-size:.94rem}
+:where(.btn,.round):not(:disabled):active {transform:scale(.96)}
+@media(hover:hover){
+  .btn:hover:not(:disabled) {transform:translateY(-2px)}
+  .lime:hover {background:#dffdba}
+  .border:hover,.round:hover {background:#e3eddb;border-color:#8da98b}
+  .dark:hover {background:#2f5b3e}
+  .glass:hover {background:#ffffff2b;border-color:#fff}
+  .text-link:hover {color:#527a33;text-decoration:underline;text-underline-offset:5px}
+}

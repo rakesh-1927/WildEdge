@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#071b13" />
+    <meta name="description" content="WildEdge is a conservation research workspace for exploring species, comparing DNA and examining wildlife habitats." />
+    <title>WildEdge | Conservation intelligence</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 42 44'%3E%3Crect width='42' height='44' rx='10' fill='%230a2017'/%3E%3Cpath d='M5 39C8 25 31 29 36 4M5 39C28 38 15 9 36 4M8 29C2 7 26 11 36 4M13 38C37 36 34 19 36 4' fill='none' stroke='%23ceef96' stroke-width='2.7'/%3E%3C/svg%3E"/>
+  </head>
+  <body style="margin:0">
+    <div id="root">
+      <div style="padding:9vw;min-height:100vh;background:#0a2017;color:#f6f7f1;font:18px/1.6 system-ui">
+        <h1 style="font:normal 54px Georgia,serif;color:#ceef96">WildEdge</h1>
+        <noscript>Please enable JavaScript to use the research workspace.</noscript>
+        <p id="startup">Opening the workspace…</p>
+      </div>
+    </div>
+    <script>
+      if (location.protocol === 'file:') {
+        document.getElementById('startup').innerHTML = 'Open <a style="color:#ceef96" href="./WildEdge-Preview.html">the offline preview</a> or run npm run dev from the frontend folder and open http://localhost:5173.'
+      }
+    </script>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
