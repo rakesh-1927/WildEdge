@@ -1,35 +1,67 @@
-# WildEdge Starter Project
+# WildEdge
 
-A beginner-friendly starter for the WildEdge conservation research platform.
+WildEdge is a conservation project that lets you compare DNA sequences of species and predict habitat suitability using a trained machine learning model. It has a FastAPI backend and a React frontend.
 
-## Requirements
-- Node.js (LTS) and npm
-- Python 3.10+ recommended
-- VS Code
+## What it does
 
-## Open in VS Code
-1. Extract this folder.
-2. VS Code → File → Open Folder → select `WildEdge`.
+- Compares two FASTA files and shows where the sequences match and where they differ
+- Predicts habitat suitability from environmental data using a Random Forest model
+- Shows featured species with their conservation status
 
-## Run the frontend
-Open a terminal in VS Code:
-```powershell
+## Tech used
+
+- Backend: Python, FastAPI, scikit-learn, pandas
+- Frontend: React, Vite
+- Data: GBIF occurrence records and environmental data (CSV)
+
+## Folder layout
+
+```
+WildEdge/
+  backend/     FastAPI app, trained model, data scripts
+  frontend/    React app
+  data/
+  docs/        methodology notes
+```
+
+## Running it locally
+
+You need Python 3.12 or newer and Node.js.
+
+Backend:
+
+```
+cd backend
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+python -m uvicorn main:app --reload --port 8000
+```
+
+Frontend (in a second terminal):
+
+```
 cd frontend
 npm install
 npm run dev
 ```
-Open the local URL printed by Vite (usually http://localhost:5173).
 
-## Run the backend (second terminal)
-```powershell
-cd backend
-python -m venv .venv
-.venv\Scripts\Activate.ps1
-python -m pip install -r requirements.txt
-uvicorn main:app --reload
-```
-If PowerShell blocks activation, use `.venv\Scripts\python.exe -m pip install -r requirements.txt` and `.venv\Scripts\python.exe -m uvicorn main:app --reload`.
-Backend docs: http://127.0.0.1:8000/docs
+Open http://localhost:5173 in your browser. The backend must be running on port 8000 or the analysis tools will not work. API docs are at http://127.0.0.1:8000/docs.
 
-## Important scientific note
-The dashboard contains clearly labelled sample/interface data. It does not claim to contain verified species measurements. Genome comparison and population modelling are starter modules; replace sample data with validated datasets and documented methods before presenting scientific conclusions. The safety page is an evidence/benchmark review interface, not a gene-editing guide designer.
+## API
+
+- `GET /api/health`
+- `GET /api/dashboard`
+- `POST /api/genome/compare`
+- `POST /api/habitat/predict`
+
+## Notes
+
+The habitat model was saved with a newer scikit-learn version, so the backend needs Python 3.12 or higher. If the model fails to load, check your scikit-learn version against `requirements.txt`.
+
+More details on the approach are in `docs/methodology.md`.
+
+## Author
+Udaybhan Thakur
+Rakesh Doli
+Harsh Girhe
